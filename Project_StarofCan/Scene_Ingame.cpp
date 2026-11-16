@@ -196,11 +196,13 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
         //  缶が画面下へ落ちたらゲームオーバー
         if (GameOver())
         {
-            manager->ChangeState(std::make_unique<SceneResult>());
+            manager->ChangeState(std::make_unique<SceneResult>(totalHeight,false));
+            return;
         }
         if (GameClear())
         {
-            manager->ChangeState(std::make_unique<SceneResult>());
+            manager->ChangeState(std::make_unique<SceneResult>(SPACE_TO_GALAXY_HEIGHT,true));
+            return;
         }
 
         //   大気圏突破判定

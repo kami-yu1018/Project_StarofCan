@@ -17,8 +17,11 @@ class SceneResult :public SceneBass
     int choseMode = MODE_RETRY; //  選択中のモード
 
     float m_resultHeight = 0.0f;    //  到達した最高高度
+    bool gameResult = false;        //  ゲームオーバーかクリアか
 
 public:
+    explicit SceneResult(float height = 0.0f, bool result = false) :m_resultHeight(height), gameResult(result) {};
+
     void OnEnter(GameManager* manager);
     void OnUpdate(GameManager* manager, float deltaTime);
     void OnExit(GameManager* manager);

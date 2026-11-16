@@ -77,7 +77,11 @@ void SceneResult::OnUpdate(GameManager* manager, float deltaTime)
 
     m_render->Draw("BgImg",D3D.m_screenWidth / 3.0f, 0, D3D.gameWidth, D3D.gameHeight);     //  背景画像
     m_render->Draw("RetryButton", buttonX, buttonY[0], buttonW, buttonH, button_alpha[0]);                   //  リトライボタン
-    m_render->Draw("BackTitleButton", buttonX, buttonY[1], buttonW, buttonH, button_alpha[1]);               //  タイトルに戻るボタン
+    m_render->Draw("BackTitleButton", buttonX, buttonY[1], buttonW, buttonH, button_alpha[1]);  //  タイトルに戻るボタン
+
+    wchar_t buf[64];
+    swprintf_s(buf, L"TOTAL HEIGHT:%.0f m", m_resultHeight);
+    m_render->DrawString(buf, screenW / 3.0f, 200.0f);
 
     m_render->End();
 }
