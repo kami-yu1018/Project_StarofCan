@@ -30,6 +30,7 @@ void SceneIngame::OnEnter(GameManager* manager)
 
     //  その他
     m_render->LoadTexture("StartTextImg", L"../data/image/StartText.png");  //  スタートテキスト
+    m_render->LoadFont(L"../data/Font/myfont.spritefont");      //  フォントデータ
 
     //  サイズ設定
     //  プレイヤー
@@ -216,6 +217,7 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
 
     //  背景画像の下端ををゲーム画面の下端に合わせる
     float bgPosY = D3D.gameHeight - BG_IMAGE_H + cameraOffsetY;
+
     m_render->Draw("BgImg", D3D.m_screenWidth / 3.0f, bgPosY, D3D.gameWidth, BG_IMAGE_H);
 
     //  プレイヤーの状態から描画する画像を切り替える
@@ -251,6 +253,11 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
     {
         m_render->Draw("StartTextImg", D3D.m_screenWidth / 3.0f, D3D.gameHeight * 0.5, 400, 150);
     }
+
+    //  高度を表示
+    wchar_t buf[64];
+    swprintf_s(buf, L"TotalHeight: %.0f m", totalHeight);
+    m_render->DrawString(buf, D3D.m_screenWidth / 3.0f + 10.0f, 10.0f);
 
     m_render->End();
 }

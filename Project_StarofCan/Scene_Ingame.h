@@ -16,8 +16,8 @@ class SceneIngame :public SceneBass
 #define PLAYER_IMAGE_W 75   //  プレイヤー画像の幅
 #define PLAYER_IMAGE_H 75   //  プレイヤー画像の高さ
 
-#define CAN_IMAGE_W 75      //   缶画像の幅
-#define CAN_IMAGE_H 75      //  缶画像の高さ
+#define CAN_IMAGE_W 50      //   缶画像の幅
+#define CAN_IMAGE_H 50      //  缶画像の高さ
 
     const float BG_IMAGE_H = 20000.0f;  //  背景画像の描画サイズ
 

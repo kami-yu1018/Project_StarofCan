@@ -125,3 +125,31 @@ void SpriteRender::Release()
     m_spriteBatch.reset();
     m_texture.clear();
 }
+
+//  テキスト読み込み
+bool SpriteRender::LoadFont(const wchar_t*path)
+{
+    if (!D3D.m_device || !path)
+        return false;
+    try
+    {
+        m_spriteFont = std::make_unique<DirectX::SpriteFont>(D3D.m_device.Get(), path);
+    }
+    catch(...)
+    {
+        //  ファイルが見つからないとき
+        OutputDebugStringW(L"SpriteRender:フォントの読み込みに失敗しました");
+        m_spriteFont.reset();
+        return false;
+    }
+    return true;
+}
+
+//  テキストの描画
+void SpriteRender::DrawString(const wchar_t* text, float x, float y, DirectX::FXMVECTOR color)
+{
+    if (!m_spriteBatch || !m_spriteFont)
+        return;
+
+    m_spriteFont->DrawString(m_spriteBatch.get(), text, DirectX::XMFLOAT2(x, y), color);
+}

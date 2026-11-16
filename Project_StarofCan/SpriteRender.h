@@ -3,6 +3,7 @@
 #include"DirectX.h"
 
 #include<SpriteBatch.h>
+#include<SpriteFont.h>
 #include<WICTextureLoader.h>
 
 #include<string>
@@ -13,6 +14,7 @@ class SpriteRender
 {
     //  
     std::unique_ptr<DirectX::SpriteBatch>m_spriteBatch; //  画像描画用の仕組みを保持
+    std::unique_ptr<DirectX::SpriteFont>m_spriteFont;   //  テキスト用の仕組みを保持
 
     std::unordered_map<
         std::string,
@@ -37,4 +39,7 @@ public:
     );
     void End();                     //  描画終了
     void Release();                 //  読み込んだ画像を解放
+
+    bool LoadFont(const wchar_t* path);
+    void DrawString(const wchar_t* text, float x, float y, DirectX::FXMVECTOR color = DirectX::Colors::White);
 };
