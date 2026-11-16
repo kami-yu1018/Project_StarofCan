@@ -16,6 +16,8 @@ class SceneResult :public SceneBass
     };
     int choseMode = MODE_RETRY; //  選択中のモード
 
+    float m_resultHeight = 0.0f;    //  到達した最高高度
+
 public:
     void OnEnter(GameManager* manager);
     void OnUpdate(GameManager* manager, float deltaTime);

@@ -74,6 +74,7 @@ class SceneIngame :public SceneBass
     
 
     float cameraOffsetY = 0.0f;         //  カメラ移動量
+    float topOverflow = 0.0f;           //  背景が止まった後のプレイヤーの画面上での上昇量
 
     //  缶の物理情報
     float canVelocityY = 0.0f;          //  上下速度
@@ -120,7 +121,7 @@ class SceneIngame :public SceneBass
 
     //  隕石の出現間隔
     float meteoSpawnTimer = 0.0f;
-    const float METEO_SPAUN_INTERVAL = 2.0f;
+    const float METEO_SPAUN_INTERVAL = 30.0f;
 
     //  ランダム生成
     std::mt19937 randomEngine{ std::random_device{}() };
@@ -151,4 +152,5 @@ public:
     void DrawGimmicks();                    //  ギミックの描画処理
 
     bool GameOver();
+    bool GameClear();
 };

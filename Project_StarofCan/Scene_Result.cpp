@@ -18,6 +18,8 @@ void SceneResult::OnEnter(GameManager* manager)
     m_render->LoadTexture("BgImg", L"../data/image/title_bg.png");              //  背景画像仮置き（後で変更）
     m_render->LoadTexture("RetryButton", L"../data/image/button_retry.png");            //   リトライ
     m_render->LoadTexture("BackTitleButton",L"../data/image/button_backtitle.png");     //  タイトルに戻る
+
+    m_render->LoadFont(L"../data/Font/myfont.spritefont");
 }
 
 //  更新処理

@@ -59,6 +59,7 @@ void SceneIngame::OnEnter(GameManager* manager)
     totalHeight = 0.0f;
     //  カメラ位置
     cameraOffsetY = 0.0f;
+    topOverflow = 0.0f;
 
     //  缶の物理情報
     canVelocityX = 0.0f;
@@ -197,6 +198,10 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
         {
             manager->ChangeState(std::make_unique<SceneResult>());
         }
+        if (GameClear())
+        {
+            manager->ChangeState(std::make_unique<SceneResult>());
+        }
 
         //   大気圏突破判定
         if (!spaceGimmickInitalized &&
@@ -276,7 +281,7 @@ const std::string SceneIngame::GetName()const
 void SceneIngame::Jump(float deltaTime)
 {
     //  現在のジャンプ高度を葉損
-    float previousHeight = jumpHeight;;
+    float previousHeight = jumpHeight;
 
     //  累積高度に応じた重力を取得
     float gravity = GetGravity(totalHeight);
@@ -314,6 +319,10 @@ void SceneIngame::Jump(float deltaTime)
 
     //  プレイヤーが上昇する
     playerPos_y = groundY - jumpHeight;
+
+    //背景の上端がウィンドウ上端に来るカメラ移動量
+    const float maxCameraOffsetY = BG_IMAGE_H - D3D.gameHeight;
+    float overflow = 0.0f;          //背景が止まった後の、画面上での上昇値
   
     //  中央で止めてその後は背景を動かすようにする
     if (playerPos_y < centerY)
@@ -321,11 +330,24 @@ void SceneIngame::Jump(float deltaTime)
         playerPos_y = centerY;
         //  カメラ移動量をジャンプの高さに合わせる
         cameraOffsetY = jumpHeight ;
+
+        //  背景が上限に達したら背景を止めてプレイヤーを動かす
+        if (cameraOffsetY > maxCameraOffsetY)
+        {
+            float overflow = cameraOffsetY - maxCameraOffsetY;
+            cameraOffsetY = maxCameraOffsetY;
+            playerPos_y = (centerY - overflow) / 2;
+        }
     }
     else
     {
         cameraOffsetY = 0.0f;
+        topOverflow = 0.0f;
     }
+
+    //  缶もプレイヤーの上昇分だけ動かし、位置関係を保
+    canPos_y -= overflow - topOverflow;
+    topOverflow = overflow;
     
 }
 //  プレイヤーと缶の当たり判定
@@ -469,8 +491,15 @@ void SceneIngame::InitalizeSpaceGimmicks()
         gimmick.altitude = altitudeDist(randomEngine);  //  指定した範囲でランダムなｙ座標を設定
 
         gimmick.velocityY = 0.0f;
-        gimmick.widht = 50.0f;
-        gimmick.height = 50.0f;
+        std::uniform_real_distribution<float> sizeDist
+        (
+            40.0f,
+            75.0f
+        );
+        gimmick.widht = sizeDist(randomEngine);
+        gimmick.height = sizeDist(randomEngine);
+
+        gimmicks.push_back(gimmick);
     }
 }
 
@@ -483,18 +512,17 @@ void SceneIngame::SpawnMeteo()
     );
 
     std::uniform_real_distribution<float> speedDist(
-        200.0f,
-        350.0f
+        1.0f,
+        5.0f
     );
 
     Gimmick meteo;
-
     meteo.Type = GIMMICK_METEO;
     meteo.pos_x = xDist(randomEngine);
     meteo.altitude = totalHeight + D3D.gameHeight + 100.0f;     //  プレイヤーよりも高い位置に出現
     meteo.velocityY = speedDist(randomEngine);
     meteo.widht = 50.0f;
-    meteo.widht = 50.0f;
+    meteo.height = 50.0f;
 
     gimmicks.push_back(meteo);   //  末尾にmeteoを追加
 }
@@ -570,11 +598,25 @@ void SceneIngame::DrawGimmicks()
     }
 }
 
+//  ギミックとプレイヤーのあたり判定
+
+//  ギミックと缶の当たり判定
+
+
 //  ゲームオーバー処理
 bool SceneIngame::GameOver()
 {
     //  缶が画面下に落ちたらゲームオーバー
     if (canPos_y > D3D.gameHeight)
+    {
+        return true;
+    }
+    return false;
+}
+//  ゲームクリア処理
+bool SceneIngame::GameClear()
+{
+    if (playerPos_y < 0.0f)
     {
         return true;
     }
