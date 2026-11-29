@@ -188,7 +188,9 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
         }
 
         //  缶が画面下へ落ちたらゲームオーバー
-        if (GameOver())
+        if (GameOver()||HitPlayerToGimmicks(GIMMICK_DEBRI1) ||
+            HitPlayerToGimmicks(GIMMICK_DEBRI2) ||
+            HitPlayerToGimmicks(GIMMICK_METEO))
         {
             manager->ChangeState(std::make_unique<SceneResult>(totalHeight,false));
             return;
@@ -567,7 +569,8 @@ void SceneIngame::DrawGimmicks()
     {
         //  累計高度を基準に画面座標へ変換
         float screenY = groundY - (gimmick.altitude - totalHeight);
-
+        for(auto&gimmick:gimmicks)
+        gimmick.pos_y = screenY;
         //  画面外のギミックは描画しない
         if (screenY<-gimmick.height ||
             screenY>D3D.gameHeight)
@@ -595,6 +598,26 @@ void SceneIngame::DrawGimmicks()
 }
 
 //  ギミックとプレイヤーのあたり判定
+bool SceneIngame::HitPlayerToGimmicks(GimmicKType gimType)
+{
+    int gimmickSize;
+    if (gimType < 2)   gimmickSize = 208;
+    else gimmickSize = 240;
+
+    for(auto& gimmick:gimmicks)
+    {
+        if (playerPos_x + PLAYER_IMAGE_W > gimmick.pos_x &&
+            playerPos_x < gimmick.pos_x + gimmickSize)
+        {
+            if (playerPos_y<gimmick.pos_y + gimmickSize &&
+                playerPos_y * PLAYER_IMAGE_H>gimmick.pos_y)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+}
 
 //  ギミックと缶の当たり判定
 

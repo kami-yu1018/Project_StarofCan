@@ -108,6 +108,7 @@ class SceneIngame :public SceneBass
         GimmicKType Type;   //  ギミックタイプ
 
         float pos_x;        //  X座標
+        float pos_y;
         float altitude;     //  地面からの高度
         float velocityY;    //  落下速度（隕石に使用）
 
@@ -151,6 +152,9 @@ public:
     void SpawnMeteo();                      //  隕石の出現
     void UpdateGimmicks(float deltaTime);   //  ギミックの更新
     void DrawGimmicks();                    //  ギミックの描画処理
+
+    bool HitPlayerToGimmicks(GimmicKType gimType);
+    bool HitKanToGimmicks();
 
     bool GameOver();
     bool GameClear();
