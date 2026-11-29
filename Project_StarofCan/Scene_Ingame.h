@@ -41,8 +41,8 @@ class SceneIngame :public SceneBass
     };
     int playerState = PLAYER_STATE_IDLE;
 
-    int kickAnimaFlame = 0;     //  蹴るアニメーションのフレーム数
-
+    float kickAnimaFlame = .0f;     //  蹴るアニメーションのフレーム数
+    
     float canPos_x = 0;         //  缶
     float canPos_y = 0;
 
@@ -58,7 +58,7 @@ class SceneIngame :public SceneBass
     float jumpSpd = 0.0f;               //  ジャンプ速度
     bool isJumping = false;             //  ジャンプ中かどうか
 
-    const float JUMP_POWER = 15.0f;     //  ジャンプ開始時の上向きの力
+    const float JUMP_POWER = 900.0f;     //  ジャンプ開始時の上向きの力
 
     //  累積高度
     float totalHeight = 0.0f;
@@ -68,9 +68,9 @@ class SceneIngame :public SceneBass
     const float SPACE_TO_GALAXY_HEIGHT = 20000.0f;   //  宇宙から銀河までの高度
 
     //  重力
-    const float EARTH_GRAVITY = 0.5f;    //  地球の重力
-    const float SPACE_GRAVITY = 0.1f;    //  宇宙の重力
-    const float GALAXY_GRAVITY = 0.01f;   //  銀河の重力
+    const float EARTH_GRAVITY = 1800.0f;    //  地球の重力
+    const float SPACE_GRAVITY = 360.0f;    //  宇宙の重力
+    const float GALAXY_GRAVITY = 36.0f;   //  銀河の重力
     float GetGravity(float height);   //  高度に応じた重力を取得
     
 
@@ -83,16 +83,16 @@ class SceneIngame :public SceneBass
     bool canLaunched = false;           //  缶が蹴られたかどうか
     
     //  缶の蹴る力
-    const float EARTH_KICH_POWER_UD = 15.0f;
-    const float SPACE_KICK_POWER_UD = 6.0f;
-    const float GALAXY_KICK_POWER_UD = 2.0f;
+    const float EARTH_KICH_POWER_UD = 900.0f;
+    const float SPACE_KICK_POWER_UD = 360.0f;
+    const float GALAXY_KICK_POWER_UD = 120.0f;
 
     
-    const float EARTH_KICH_POWER_LR = 5.0f;
-    const float SPACE_KICK_POWER_LR = 3.0f;
-    const float GALAXY_KICK_POWER_LR = 2.0f;
+    const float EARTH_KICH_POWER_LR = 300.0f;
+    const float SPACE_KICK_POWER_LR = 180.0f;
+    const float GALAXY_KICK_POWER_LR = 120.0f;
 
-    const float CAN_GRAVITY = 0.5f;     //  缶にかかる重力
+    const float CAN_GRAVITY = 1800.0f;     //  缶にかかる重力
 
     //  ギミックの種類
     enum GimmicKType

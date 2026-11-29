@@ -53,7 +53,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     GameManager manager(std::make_unique<SceneTitle>());
 
     using Clock = std::chrono::steady_clock;
-    auto previousTime = Clock::now;
+    auto previousTime = Clock::now();
 
     //  ゲームループ
     while (1)
@@ -94,7 +94,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 
         //  画面の更新、描画
-        manager.Update(1.0f);
+        manager.Update(deltaTime);
 
         //  描画結果をウィンドウに表示
         D3D.m_swapChain->Present(1, 0);

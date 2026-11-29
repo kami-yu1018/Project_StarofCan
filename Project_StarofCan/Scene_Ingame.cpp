@@ -134,8 +134,6 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
             float kickPowerUD = GetCanKickPowerUD(totalHeight);
             canVelocityY = kickPowerUD;
             kickAnimaFlame = 10.0f / 60.0f;    //  蹴るアニメーションのフレーム数を設定
-            if (kickAnimaFlame > 0.0f)
-                kickAnimaFlame -= deltaTime;
 
             float kickPowerLR = GtetCanKickPowerLR(totalHeight);
             if (collsionDirection == RIGHT)
@@ -176,23 +174,17 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
         {
             playerState = PLAYER_STATE_IDLE;
         }
+        else if(kickAnimaFlame>0.0f)
+        {
+            playerState = PLAYER_STATE_KICK;
+        }
+        else if (jumpSpd > 0.0f)
+        {
+            playerState = PLAYER_STATE_JUMP;
+        }
         else
         {
-            if (kickAnimaFlame == 0)
-            {
-                if (canVelocityY > 0.0f)
-                {
-                    playerState = PLAYER_STATE_JUMP;
-                }
-                else
-                {
-                    playerState = PLAYER_STATE_FALL;
-                }
-            }
-            else
-            {
-                playerState = PLAYER_STATE_KICK;
-            }
+            playerState = PLAYER_STATE_FALL;
         }
 
         //  缶が画面下へ落ちたらゲームオーバー
@@ -516,8 +508,8 @@ void SceneIngame::SpawnMeteo()
     );
 
     std::uniform_real_distribution<float> speedDist(
-        1.0f,
-        5.0f
+        6.0f,
+        300.0f
     );
 
     Gimmick meteo;
