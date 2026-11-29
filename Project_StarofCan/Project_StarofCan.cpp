@@ -1,6 +1,8 @@
 ﻿// Project_StarofCan.cpp : アプリケーションのエントリ ポイントを定義します。
 //
 
+#include <chrono>
+
 #include "framework.h"
 #include "Project_StarofCan.h"
 
@@ -50,6 +52,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
     GameManager manager(std::make_unique<SceneTitle>());
 
+    using Clock = std::chrono::steady_clock;
+    auto previousTime = Clock::now;
+
     //  ゲームループ
     while (1)
     {
@@ -81,6 +86,12 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
             D3D.m_backBufferView.Get(),
             clearColor
         );
+
+        auto currentTime = Clock::now();
+        float deltaTime =std::chrono::duration<float>(currentTime - previousTime).count();
+        previousTime = currentTime;
+        if (deltaTime > 0.05f) deltaTime = 0.05f;
+
 
         //  画面の更新、描画
         manager.Update(1.0f);

@@ -11,7 +11,8 @@ class GameManager;
 class SceneIngame :public SceneBass
 {
     //  定数
-#define PLAYERSPEEDLR 5.0f  //  プレイヤーの左右移動速度
+//#define PLAYERSPEEDLR 5.0f  //  プレイヤーの左右移動速度
+    const float PLAYER_SPEED_LR = 300.0f;
 
 #define PLAYER_IMAGE_W 75   //  プレイヤー画像の幅
 #define PLAYER_IMAGE_H 75   //  プレイヤー画像の高さ

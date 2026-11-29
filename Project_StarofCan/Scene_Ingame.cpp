@@ -89,11 +89,11 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
         //  移動
         if (CheckHitKey(VK_RIGHT))
         {
-            playerPos_x += PLAYERSPEEDLR;
+            playerPos_x += PLAYER_SPEED_LR * deltaTime;
         }
         if (CheckHitKey(VK_LEFT))
         {
-            playerPos_x -= PLAYERSPEEDLR;
+            playerPos_x -= PLAYER_SPEED_LR * deltaTime;
         }
 
         if (playerPos_x < D3D.m_screenWidth / 3.0f)
@@ -133,7 +133,9 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
             //  缶を蹴り上げる処理
             float kickPowerUD = GetCanKickPowerUD(totalHeight);
             canVelocityY = kickPowerUD;
-            kickAnimaFlame = 10;    //  蹴るアニメーションのフレーム数を設定
+            kickAnimaFlame = 10.0f / 60.0f;    //  蹴るアニメーションのフレーム数を設定
+            if (kickAnimaFlame > 0.0f)
+                kickAnimaFlame -= deltaTime;
 
             float kickPowerLR = GtetCanKickPowerLR(totalHeight);
             if (collsionDirection == RIGHT)
