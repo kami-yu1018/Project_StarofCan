@@ -108,7 +108,6 @@ class SceneIngame :public SceneBass
         GimmicKType Type;   //  ギミックタイプ
 
         float pos_x;        //  X座標
-        float pos_y;
         float altitude;     //  地面からの高度
         float velocityY;    //  落下速度（隕石に使用）
 
@@ -153,7 +152,8 @@ public:
     void UpdateGimmicks(float deltaTime);   //  ギミックの更新
     void DrawGimmicks();                    //  ギミックの描画処理
 
-    bool HitPlayerToGimmicks(GimmicKType gimType);
+    bool HitPlayerToGimmicks(float leftA, float TopA, float rightA, float bottomA,
+        float leftB, float TopB, float rightB, float bottomB);
     bool HitKanToGimmicks();
 
     bool GameOver();

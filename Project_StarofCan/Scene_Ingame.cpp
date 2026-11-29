@@ -5,6 +5,8 @@
 
 #include"DirectX.h"
 
+#include <algorithm>
+
 
 //  初期化処理
 void SceneIngame::OnEnter(GameManager* manager)
@@ -134,6 +136,7 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
             float kickPowerUD = GetCanKickPowerUD(totalHeight);
             canVelocityY = kickPowerUD;
             kickAnimaFlame = 10.0f / 60.0f;    //  蹴るアニメーションのフレーム数を設定
+            kickAnimaFlame = (std::max)(0.0f, kickAnimaFlame - deltaTime);
 
             float kickPowerLR = GtetCanKickPowerLR(totalHeight);
             if (collsionDirection == RIGHT)
@@ -149,7 +152,7 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
         //  アニメーションのフレーム数を減少させる
         if (kickAnimaFlame > 0)
         {
-            kickAnimaFlame--;
+            kickAnimaFlame -= deltaTime;
         }
 
         //  プレイヤーの累積高度に応じた重力を取得
@@ -188,9 +191,7 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
         }
 
         //  缶が画面下へ落ちたらゲームオーバー
-        if (GameOver()||HitPlayerToGimmicks(GIMMICK_DEBRI1) ||
-            HitPlayerToGimmicks(GIMMICK_DEBRI2) ||
-            HitPlayerToGimmicks(GIMMICK_METEO))
+        if (GameOver())
         {
             manager->ChangeState(std::make_unique<SceneResult>(totalHeight,false));
             return;
@@ -569,8 +570,7 @@ void SceneIngame::DrawGimmicks()
     {
         //  累計高度を基準に画面座標へ変換
         float screenY = groundY - (gimmick.altitude - totalHeight);
-        for(auto&gimmick:gimmicks)
-        gimmick.pos_y = screenY;
+       
         //  画面外のギミックは描画しない
         if (screenY<-gimmick.height ||
             screenY>D3D.gameHeight)
@@ -598,25 +598,12 @@ void SceneIngame::DrawGimmicks()
 }
 
 //  ギミックとプレイヤーのあたり判定
-bool SceneIngame::HitPlayerToGimmicks(GimmicKType gimType)
+bool SceneIngame::HitPlayerToGimmicks
+(float leftA,float TopA,float rightA,float bottomA, 
+    float leftB, float TopB, float rightB, float bottomB)
 {
-    int gimmickSize;
-    if (gimType < 2)   gimmickSize = 208;
-    else gimmickSize = 240;
-
-    for(auto& gimmick:gimmicks)
-    {
-        if (playerPos_x + PLAYER_IMAGE_W > gimmick.pos_x &&
-            playerPos_x < gimmick.pos_x + gimmickSize)
-        {
-            if (playerPos_y<gimmick.pos_y + gimmickSize &&
-                playerPos_y * PLAYER_IMAGE_H>gimmick.pos_y)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
+    return leftA<rightB && rightA>leftB &&
+        TopA<bottomB && bottomA>TopB;
 }
 
 //  ギミックと缶の当たり判定
