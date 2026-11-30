@@ -653,14 +653,14 @@ void SceneIngame::ResolveCanGimmickCollision()
         //  d‚È‚è‚ª¬‚³‚¢•ûŒü‚Ö‰Ÿ‚µ–ß‚µA‚»‚Ì•ûŒü‚Ì‘¬“x‚ğ”½“]
         if (overlapX < overlapY)
         {
-            if (canPos_x + canWidth * 0, 5 < gimmick.pos_x + gimmick.widht * 0.5f)
+            if (canPos_x + canWidth * 0.5f < gimmick.pos_x + gimmick.widht * 0.5f)
             {
-                canPos_x = gimmick.pos_x - canWidth;
+                canPos_x = gimmick.pos_x - gimmick.widht;
                 canVelocityX = -std::abs(canVelocityX) * restitution;
             }
             else
             {
-                canPos_x = gimmick.pos_x + canWidth;
+                canPos_x = gimmick.pos_x + gimmick.widht;
                 canVelocityX = std::abs(canVelocityX) * restitution;
             }
         }
@@ -668,12 +668,12 @@ void SceneIngame::ResolveCanGimmickCollision()
         {
             if (canPos_y + canHeight * 0.5f < top + gimmick.height * 0.5f)
             {
-                canPos_y = top - canHeight;
+                canPos_y = top - gimmick.height;
                 canVelocityY = std::abs(canVelocityY) * restitution;
             }
             else
             {
-                canPos_y = top + canHeight;
+                canPos_y = top + gimmick.height;
                 canVelocityY = -std::abs(canVelocityY) * restitution;
             }
         }
