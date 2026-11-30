@@ -17,6 +17,7 @@ class SceneResult :public SceneBass
     int choseMode = MODE_RETRY; //  選択中のモード
 
     float m_resultHeight = 0.0f;    //  到達した最高高度
+    bool m_isLigthYear = false;     //  銀河系を突破したか
     bool gameResult = false;        //  ゲームオーバーかクリアか
 
 public:
@@ -26,4 +27,9 @@ public:
     void OnUpdate(GameManager* manager, float deltaTime);
     void OnExit(GameManager* manager);
     const std::string GetName()const;
+
+    explicit SceneResult(float height = 0.0f, bool isLightYear = false, bool result = false)
+        :m_resultHeight(height), m_isLigthYear(isLightYear), gameResult(result)
+    { }
+
 };

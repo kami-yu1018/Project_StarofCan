@@ -80,7 +80,15 @@ void SceneResult::OnUpdate(GameManager* manager, float deltaTime)
     m_render->Draw("BackTitleButton", buttonX, buttonY[1], buttonW, buttonH, button_alpha[1]);  //  タイトルに戻るボタン
 
     wchar_t buf[64];
-    swprintf_s(buf, L"TOTAL HEIGHT:%.0f m", m_resultHeight);
+    if (m_isLigthYear)
+    {
+        swprintf_s(buf, L"TOTAL HEIGHT:%.0f Light Year!!!", m_resultHeight);
+    }
+    else
+    {
+        swprintf_s(buf, L"TOTAL HEIGHT:%.0f km", m_resultHeight);
+    }
+    
     m_render->DrawString(buf, screenW / 3.0f, 200.0f);
 
     m_render->End();

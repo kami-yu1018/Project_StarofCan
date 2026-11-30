@@ -152,11 +152,15 @@ public:
     void UpdateGimmicks(float deltaTime);   //  ギミックの更新
     void DrawGimmicks();                    //  ギミックの描画処理
 
+    //  任意のオブジェクトとギミックの当たり判定
     bool HitObjectToGimmick(float leftA, float TopA, float rightA, float bottomA,
         float leftB, float TopB, float rightB, float bottomB);
     
+    //  缶とギミックの当たり判定と当たり判定後の処理
     void ResolveCanGimmickCollision();
 
+    //  表示用光年の計算
+    float GetDisplayLighYears()const;
     bool GameOver();
     bool GameClear();
 };

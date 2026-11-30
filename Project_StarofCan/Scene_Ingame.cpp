@@ -224,15 +224,18 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
             }
         }
 
+        const bool isLightYear = totalHeight >= EARTH_TO_SPACE_HEIGHT;
+        const float resultHeight = isLightYear ? GetDisplayLighYears() : totalHeight;
+
         //  缶が画面下へ落ちたら、又はプレイヤーがギミックに当たったらゲームオーバー
         if (GameOver() || playerGimmickHit)
         {
-            manager->ChangeState(std::make_unique<SceneResult>(totalHeight, false));
+            manager->ChangeState(std::make_unique<SceneResult>(resultHeight, isLightYear, false));
             return;
         }
         if (GameClear())
         {
-            manager->ChangeState(std::make_unique<SceneResult>(SPACE_TO_GALAXY_HEIGHT, true));
+            manager->ChangeState(std::make_unique<SceneResult>(1000.0f, true, true));
             return;
         }
     }
@@ -281,7 +284,17 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
 
     //  高度を表示
     wchar_t buf[64];
-    swprintf_s(buf, L"TotalHeight: %.0f m", totalHeight);
+
+    if (totalHeight < EARTH_TO_SPACE_HEIGHT)
+    {
+        swprintf_s(buf, L"TotalHeight: %.0f km", totalHeight);
+    }
+    else
+    {
+        float speathHeight = GetDisplayLighYears();
+        swprintf_s(buf, L"TotalHeight: %.1f ly", speathHeight);
+    }
+
     m_render->DrawString(buf, D3D.m_screenWidth / 3.0f + 10.0f, 10.0f);
 
     m_render->End();
@@ -627,6 +640,7 @@ bool SceneIngame::HitObjectToGimmick
         TopA<bottomB && bottomA>TopB;
 }
 
+//  缶とギミックの当たり判定と判定後の処理
 void SceneIngame::ResolveCanGimmickCollision()
 {
     constexpr float restitution = 0.7f; //  跳ね返り後に残す速度の割合
@@ -679,6 +693,20 @@ void SceneIngame::ResolveCanGimmickCollision()
         }
         break;  //  1フレームに複数回跳ね返らないようにする
     }
+}
+
+//  表示用光年の計算
+float SceneIngame::GetDisplayLighYears()const
+{
+    {
+        const float progress =
+            (totalHeight - EARTH_TO_SPACE_HEIGHT) /
+            (EARTH_TO_SPACE_HEIGHT - EARTH_TO_SPACE_HEIGHT);
+
+        const float clampedProgress = (std::clamp)(progress, 0.0f, 1.0f);
+        return clampedProgress;
+    }
+
 }
 
 //  ゲームオーバー処理
