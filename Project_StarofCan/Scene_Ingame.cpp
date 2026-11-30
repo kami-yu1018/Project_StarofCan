@@ -196,9 +196,13 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
         {
             float top = D3D.gameHeight - (gimmick.altitude - totalHeight);
 
-            hit = HitPlayerToGimmicks(
+            if (HitPlayerToGimmicks(
                 playerPos_x, playerPos_y, playerPos_x + playerWidth, playerPos_y + playerHeight,
-                gimmick.pos_x, top, gimmick.pos_x + gimmick.widht, top + gimmick.height);
+                gimmick.pos_x, top, gimmick.pos_x + gimmick.widht, top + gimmick.height))
+            {
+                hit = true;
+                break;
+            }
         }
         
 
