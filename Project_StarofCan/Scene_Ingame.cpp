@@ -196,7 +196,7 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
         {
             float top = D3D.gameHeight - (gimmick.altitude - totalHeight);
 
-            if (HitPlayerToGimmicks(
+            if (HitObjectToGimmick(
                 playerPos_x, playerPos_y, playerPos_x + playerWidth, playerPos_y + playerHeight,
                 gimmick.pos_x, top, gimmick.pos_x + gimmick.widht, top + gimmick.height))
             {
@@ -614,16 +614,13 @@ void SceneIngame::DrawGimmicks()
 }
 
 //  ギミックとプレイヤーのあたり判定
-bool SceneIngame::HitPlayerToGimmicks
+bool SceneIngame::HitObjectToGimmick
 (float leftA,float TopA,float rightA,float bottomA, 
     float leftB, float TopB, float rightB, float bottomB)
 {
     return leftA<rightB && rightA>leftB &&
         TopA<bottomB && bottomA>TopB;
 }
-
-//  ギミックと缶の当たり判定
-
 
 //  ゲームオーバー処理
 bool SceneIngame::GameOver()

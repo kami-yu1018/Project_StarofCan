@@ -152,10 +152,9 @@ public:
     void UpdateGimmicks(float deltaTime);   //  ギミックの更新
     void DrawGimmicks();                    //  ギミックの描画処理
 
-    bool HitPlayerToGimmicks(float leftA, float TopA, float rightA, float bottomA,
+    bool HitObjectToGimmick(float leftA, float TopA, float rightA, float bottomA,
         float leftB, float TopB, float rightB, float bottomB);
-    bool HitKanToGimmicks();
-
+    
     bool GameOver();
     bool GameClear();
 };
