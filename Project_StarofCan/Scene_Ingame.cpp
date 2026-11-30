@@ -6,7 +6,7 @@
 #include"DirectX.h"
 
 #include <algorithm>
-
+#include <cmath>
 
 //  初期化処理
 void SceneIngame::OnEnter(GameManager* manager)
@@ -78,7 +78,8 @@ void SceneIngame::OnEnter(GameManager* manager)
 
     //  ギミックの初期化
     gimmicks.clear();
-    spaceGimmickInitalized = false;
+    InitalizeSpaceGimmicks();
+    spaceGimmickInitalized = true;
     meteoSpawnTimer = 0.0f;
 
 }
@@ -190,9 +191,27 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
             playerState = PLAYER_STATE_FALL;
         }
 
+        
+
+        //   大気圏突破判定
+        if (!spaceGimmickInitalized &&
+            totalHeight >= EARTH_TO_SPACE_HEIGHT)
+        {
+            
+            
+        }
+        //  宇宙ギミックの更新
+        if (spaceGimmickInitalized)
+        {
+            UpdateGimmicks(deltaTime);
+        }
+
+        //  缶とギミックの当たり判定とその後の処理
+        ResolveCanGimmickCollision();
+
         bool playerGimmickHit = false;
         //  ギミックの実際のサイズを取得
-        for (auto& gimmick: gimmicks)
+        for (auto& gimmick : gimmicks)
         {
             float top = D3D.gameHeight - (gimmick.altitude - totalHeight);
 
@@ -204,30 +223,17 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
                 break;
             }
         }
-     
+
         //  缶が画面下へ落ちたら、又はプレイヤーがギミックに当たったらゲームオーバー
-        if (GameOver()||playerGimmickHit)
+        if (GameOver() || playerGimmickHit)
         {
-            manager->ChangeState(std::make_unique<SceneResult>(totalHeight,false));
+            manager->ChangeState(std::make_unique<SceneResult>(totalHeight, false));
             return;
         }
         if (GameClear())
         {
-            manager->ChangeState(std::make_unique<SceneResult>(SPACE_TO_GALAXY_HEIGHT,true));
+            manager->ChangeState(std::make_unique<SceneResult>(SPACE_TO_GALAXY_HEIGHT, true));
             return;
-        }
-
-        //   大気圏突破判定
-        if (!spaceGimmickInitalized &&
-            totalHeight >= EARTH_TO_SPACE_HEIGHT)
-        {
-            InitalizeSpaceGimmicks();
-            spaceGimmickInitalized = true;
-        }
-        //  宇宙ギミックの更新
-        if (spaceGimmickInitalized)
-        {
-            UpdateGimmicks(deltaTime);
         }
     }
 
@@ -619,6 +625,60 @@ bool SceneIngame::HitObjectToGimmick
 {
     return leftA<rightB && rightA>leftB &&
         TopA<bottomB && bottomA>TopB;
+}
+
+void SceneIngame::ResolveCanGimmickCollision()
+{
+    constexpr float restitution = 0.7f; //  跳ね返り後に残す速度の割合
+
+    for (const auto& gimmick : gimmicks)
+    {
+        const float top = D3D.gameHeight - (gimmick.altitude - totalHeight);
+        if (!HitObjectToGimmick(
+            canPos_x, canPos_y, canPos_x + canWidth, canPos_y + canHeight,
+            gimmick.pos_x, top, gimmick.pos_x + gimmick.widht, top + gimmick.height))
+        {
+            continue;
+        }
+
+        //  X方向・Y方向それぞれの重なり量
+        const float overlapX = 
+            (std::min)(canPos_x + canWidth, gimmick.pos_x + gimmick.widht) -
+            (std::max)(canPos_x, gimmick.pos_x);
+
+        const float overlapY =
+            (std::min)(canPos_y + canHeight, top + gimmick.height) -
+            (std::max)(canPos_y, top);
+
+        //  重なりが小さい方向へ押し戻し、その方向の速度を反転
+        if (overlapX < overlapY)
+        {
+            if (canPos_x + canWidth * 0, 5 < gimmick.pos_x + gimmick.widht * 0.5f)
+            {
+                canPos_x = gimmick.pos_x - canWidth;
+                canVelocityX = -std::abs(canVelocityX) * restitution;
+            }
+            else
+            {
+                canPos_x = gimmick.pos_x + canWidth;
+                canVelocityX = std::abs(canVelocityX) * restitution;
+            }
+        }
+        else
+        {
+            if (canPos_y + canHeight * 0.5f < top + gimmick.height * 0.5f)
+            {
+                canPos_y = top - canHeight;
+                canVelocityY = std::abs(canVelocityY) * restitution;
+            }
+            else
+            {
+                canPos_y = top + canHeight;
+                canVelocityY = -std::abs(canVelocityY) * restitution;
+            }
+        }
+        break;  //  1フレームに複数回跳ね返らないようにする
+    }
 }
 
 //  ゲームオーバー処理

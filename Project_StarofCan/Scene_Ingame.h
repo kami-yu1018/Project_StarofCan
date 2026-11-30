@@ -155,6 +155,8 @@ public:
     bool HitObjectToGimmick(float leftA, float TopA, float rightA, float bottomA,
         float leftB, float TopB, float rightB, float bottomB);
     
+    void ResolveCanGimmickCollision();
+
     bool GameOver();
     bool GameClear();
 };
