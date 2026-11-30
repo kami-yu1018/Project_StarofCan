@@ -190,7 +190,7 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
             playerState = PLAYER_STATE_FALL;
         }
 
-        bool hit = false;
+        bool playerGimmickHit = false;
         //  ギミックの実際のサイズを取得
         for (auto& gimmick: gimmicks)
         {
@@ -200,14 +200,13 @@ void SceneIngame::OnUpdate(GameManager* manager, float deltaTime)
                 playerPos_x, playerPos_y, playerPos_x + playerWidth, playerPos_y + playerHeight,
                 gimmick.pos_x, top, gimmick.pos_x + gimmick.widht, top + gimmick.height))
             {
-                hit = true;
+                playerGimmickHit = true;
                 break;
             }
         }
-        
-
+     
         //  缶が画面下へ落ちたら、又はプレイヤーがギミックに当たったらゲームオーバー
-        if (GameOver()||hit)
+        if (GameOver()||playerGimmickHit)
         {
             manager->ChangeState(std::make_unique<SceneResult>(totalHeight,false));
             return;
